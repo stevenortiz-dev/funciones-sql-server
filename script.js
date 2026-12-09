@@ -574,4 +574,45 @@
 
   [condStock, condTel1, condTel2].forEach((el) => el.addEventListener('input', updateCondLab));
   updateCondLab();
+
+  /* ---------- Protección básica en modo presentación (F12 / Clic derecho) ---------- */
+  let guardToastTimer = null;
+  function showGuardNotice() {
+    let toast = document.getElementById('guardToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'guardToast';
+      toast.className = 'guard-toast';
+      toast.setAttribute('role', 'status');
+      toast.textContent = 'Modo presentación: inspección deshabilitada';
+      document.body.appendChild(toast);
+    }
+    toast.classList.add('is-visible');
+    clearTimeout(guardToastTimer);
+    guardToastTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+    }, 2000);
+  }
+
+  document.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    showGuardNotice();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const key = e.key.toUpperCase();
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+    const isBlockedShortcut =
+      e.key === 'F12' ||
+      (ctrlOrMeta && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+      (e.metaKey && e.altKey && (key === 'I' || key === 'J' || key === 'C' || key === 'U')) ||
+      (ctrlOrMeta && key === 'U');
+
+    if (isBlockedShortcut) {
+      e.preventDefault();
+      e.stopPropagation();
+      showGuardNotice();
+    }
+  });
 })();

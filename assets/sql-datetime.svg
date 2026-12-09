@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
+  <defs>
+    <radialGradient id="dtGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35"/>
+      <stop offset="65%" stop-color="#E11D48" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="210" cy="130" r="122" fill="url(#dtGlow)"/>
+
+  <!-- Anillos temporales giratorios -->
+  <circle cx="210" cy="130" r="96" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="10 8" opacity="0.65">
+    <animateTransform attributeName="transform" type="rotate" from="0 210 130" to="360 210 130" dur="22s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="210" cy="130" r="76" stroke="#F43F5E" stroke-width="1.8" stroke-dasharray="18 10" opacity="0.75">
+    <animateTransform attributeName="transform" type="rotate" from="360 210 130" to="0 210 130" dur="14s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Esfera central del reloj -->
+  <circle cx="210" cy="130" r="58" fill="#080F1E" stroke="#60A5FA" stroke-width="2"/>
+
+  <!-- Marcas de cuadrante -->
+  <line x1="210" y1="78" x2="210" y2="86" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="210" y1="174" x2="210" y2="182" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="158" y1="130" x2="166" y2="130" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="254" y1="130" x2="262" y2="130" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Agujas animadas -->
+  <line x1="210" y1="130" x2="210" y2="96" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" from="0 210 130" to="360 210 130" dur="48s" repeatCount="indefinite"/>
+  </line>
+  <line x1="210" y1="130" x2="242" y2="130" stroke="#FB7185" stroke-width="2.2" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" from="0 210 130" to="360 210 130" dur="8s" repeatCount="indefinite"/>
+  </line>
+  <circle cx="210" cy="130" r="5" fill="#60A5FA"/>
+
+  <!-- Etiquetas flotantes UTC / DATE -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="3.5s" repeatCount="indefinite"/>
+    <rect x="28" y="42" width="84" height="28" rx="8" fill="#0A1120" stroke="#3B82F6" stroke-width="1.3"/>
+    <text x="70" y="61" text-anchor="middle" fill="#93C5FD" font-family="monospace" font-size="12" font-weight="700">YYYY-MM</text>
+
+    <rect x="308" y="186" width="84" height="28" rx="8" fill="#140A14" stroke="#F43F5E" stroke-width="1.3"/>
+    <text x="350" y="205" text-anchor="middle" fill="#FDA4AF" font-family="monospace" font-size="12" font-weight="700">UTC ±05</text>
+  </g>
+</svg>

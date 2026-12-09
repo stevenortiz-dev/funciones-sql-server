@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
+  <defs>
+    <radialGradient id="lgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#2563EB" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="210" cy="130" r="122" fill="url(#lgGlow)"/>
+
+  <!-- Ramificaciones condicionales CASE / IIF / UDF -->
+  <path d="M126 130 L185 130 C215 130, 225 68, 285 68" stroke="#60A5FA" stroke-width="2.2" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" values="0;-44" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M126 130 L185 130 C215 130, 225 192, 285 192" stroke="#FB7185" stroke-width="2.2" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" values="0;-44" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+
+  <circle r="4.5" fill="#60A5FA">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M126 130 L185 130 C215 130, 225 68, 285 68"/>
+  </circle>
+  <circle r="4.5" fill="#FB7185">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M126 130 L185 130 C215 130, 225 192, 285 192"/>
+  </circle>
+
+  <!-- Nodo entrada UDF -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="4s" repeatCount="indefinite"/>
+    <rect x="34" y="96" width="94" height="68" rx="14" fill="#0B1325" stroke="#60A5FA" stroke-width="1.8"/>
+    <text x="81" y="135" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="700">IF / UDF</text>
+  </g>
+
+  <!-- Nodo TRUE -->
+  <rect x="285" y="38" width="102" height="58" rx="14" fill="#0B1325" stroke="#34D399" stroke-width="1.8"/>
+  <text x="336" y="72" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="15" font-weight="700">THEN ✓</text>
+
+  <!-- Nodo ELSE / COALESCE -->
+  <rect x="285" y="162" width="102" height="58" rx="14" fill="#150A14" stroke="#F43F5E" stroke-width="1.8"/>
+  <text x="336" y="196" text-anchor="middle" fill="#FDA4AF" font-family="monospace" font-size="15" font-weight="700">ELSE ↺</text>
+</svg>

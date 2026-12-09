@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
+  <defs>
+    <radialGradient id="udfGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#BF5AF2" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#0A84FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="210" cy="130" r="122" fill="url(#udfGlow)"/>
+
+  <!-- Engranaje grande izquierdo giratorio -->
+  <g transform="translate(155 130)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="56" fill="#0B1325" stroke="#BF5AF2" stroke-width="2" stroke-dasharray="14 8"/>
+      <circle cx="0" cy="0" r="34" fill="#050811" stroke="#64D2FF" stroke-width="1.8"/>
+    </g>
+    <text x="0" y="6" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="800">ƒx</text>
+  </g>
+
+  <!-- Engranaje derecho giratorio inverso -->
+  <g transform="translate(268 112)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="40" fill="#130B1E" stroke="#FF375F" stroke-width="2" stroke-dasharray="10 6"/>
+      <circle cx="0" cy="0" r="22" fill="#050811" stroke="#FF9F0A" stroke-width="1.6"/>
+    </g>
+    <text x="0" y="5" text-anchor="middle" fill="#FDA4AF" font-family="monospace" font-size="13" font-weight="700">18%</text>
+  </g>
+
+  <!-- Flujo de salida RETURN -->
+  <path d="M155 186 C200 220, 270 212, 345 194" stroke="#30D158" stroke-width="2.2" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" values="0;-44" dur="2s" repeatCount="indefinite"/>
+  </path>
+  <circle r="5" fill="#30D158">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M155 186 C200 220, 270 212, 345 194"/>
+  </circle>
+</svg>

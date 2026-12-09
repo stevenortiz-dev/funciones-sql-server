@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funciones en BD (SQL Server) — macOS &amp; iOS Edition</title>
+  <meta name="description" content="Presentación interactiva estilo macOS y iPhone sobre funciones T-SQL en SQL Server: texto, numéricas, agregación, fecha y hora, UDF, condicionales y memes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo negro espacial en movimiento -->
+  <canvas id="spaceCanvas" class="space-canvas" aria-hidden="true"></canvas>
+
+  <main id="presentation">
+    <!-- =====================================================
+         SECCIÓN 01: PORTADA macOS + iPhone (Diapositiva 1)
+         ===================================================== -->
+    <section class="slide slide--hero" id="inicio" data-title="Portada">
+      <div class="container">
+        <div class="mac-window mac-window--hero reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span>
+              <span class="tl tl--yellow"></span>
+              <span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island">
+              <span class="di-dot"></span>
+              <span>SQL Server Studio · T-SQL</span>
+            </div>
+            <span class="win-badge">01 / 14</span>
+          </div>
+
+          <div class="mac-window__body hero__grid">
+            <div class="hero__text">
+              <span class="eyebrow">T-SQL · BASE DE DATOS</span>
+              <h1 class="hero__title">
+                Funciones en BD
+                <span class="hero__title-accent">(SQL Server)</span>
+              </h1>
+              <p class="hero__subtitle">
+                Texto, numéricas, agregación, fecha, hora y funciones personalizadas
+              </p>
+              <div class="hero__divider" aria-hidden="true"></div>
+
+              <div class="hero__actions">
+                <a href="#estructura" class="apple-btn apple-btn--blue">
+                  Abrir bloques
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </a>
+                <a href="#caso-practico" class="apple-btn apple-btn--glass">
+                  Caso práctico
+                </a>
+              </div>
+              <p class="presenter-hint">Usa el Dock inferior, scroll o flechas <code>↑</code> <code>↓</code> para presentar</p>
+            </div>
+
+            <!-- Marco estilo iPhone con Dynamic Island -->
+            <div class="iphone-device">
+              <div class="iphone-bezel">
+                <div class="iphone-notch" aria-hidden="true">
+                  <span class="iphone-speaker"></span>
+                  <span class="iphone-cam"></span>
+                </div>
+                <div class="iphone-screen">
+                  <div class="iphone-statusbar">
+                    <span>10:24</span>
+                    <span>5G · SQL</span>
+                  </div>
+                  <div class="iphone-art">
+                    <img src="assets/sql-core.svg" alt="Núcleo SQL Server animado" class="topic-img topic-img--iphone" />
+                  </div>
+                  <div class="ios-widget">
+                    <div class="ios-widget__head">
+                      <span class="ios-pill">consulta_maestra.sql</span>
+                      <span class="ios-status">● LIVE</span>
+                    </div>
+                    <pre class="ios-code"><code><span class="tok-kw">SELECT</span> <span class="tok-fn">UPPER</span>(<span class="tok-fn">TRIM</span>(cliente)),
+  <span class="tok-fn">ROUND</span>(<span class="tok-fn">SUM</span>(total), <span class="tok-num">2</span>),
+  <span class="tok-fn">DATETRUNC</span>(<span class="tok-id">month</span>, fecha),
+  <span class="tok-id">dbo</span>.<span class="tok-fn">fn_CalcularIGV</span>(total)
+<span class="tok-kw">FROM</span> <span class="tok-id">dbo.Ventas</span>;</code></pre>
+                  </div>
+                  <div class="iphone-homebar" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 02: ESTRUCTURA BENTO macOS (Diapositiva 2)
+         ===================================================== -->
+    <section class="slide" id="estructura" data-title="Estructura">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot"></span><span>Estructura del tema</span></div>
+            <span class="win-badge">02 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <header class="section-header">
+              <span class="eyebrow">ESTRUCTURA DEL TEMA</span>
+              <h2 class="section-title">Cuatro bloques de funciones T-SQL</h2>
+              <p class="section-lead">Estilo Bento interactivo: toca cualquier app para abrir su sección.</p>
+            </header>
+
+            <div class="blocks-grid">
+              <a href="#bloque-texto-num" class="bento-card">
+                <div class="squircle-icon squircle-icon--blue" aria-hidden="true">Aa</div>
+                <div class="bento-card__body">
+                  <div class="bento-card__title-row">
+                    <h3>1. Texto y Numéricas</h3>
+                    <span class="speaker-pill speaker-pill--blue">Joao</span>
+                  </div>
+                  <p>Manipulación de cadenas y cálculos matemáticos.</p>
+                  <span class="bento-card__meta">UPPER, SUBSTRING, ROUND, POWER →</span>
+                </div>
+              </a>
+
+              <a href="#agregacion" class="bento-card">
+                <div class="squircle-icon squircle-icon--pink" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </div>
+                <div class="bento-card__body">
+                  <div class="bento-card__title-row">
+                    <h3>2. Agregación</h3>
+                    <span class="speaker-pill speaker-pill--pink">Steven</span>
+                  </div>
+                  <p>Resumen estadístico sobre grupos de registros.</p>
+                  <span class="bento-card__meta">COUNT, SUM, AVG, GROUP BY, HAVING →</span>
+                </div>
+              </a>
+
+              <a href="#bloque-fecha" class="bento-card">
+                <div class="squircle-icon squircle-icon--green" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="bento-card__body">
+                  <div class="bento-card__title-row">
+                    <h3>3. Fecha y Hora</h3>
+                    <span class="speaker-pill speaker-pill--green">Chupillon</span>
+                  </div>
+                  <p>Consulta, extracción y cálculo de períodos.</p>
+                  <span class="bento-card__meta">GETDATE, DATEADD, DATETRUNC, EOMONTH →</span>
+                </div>
+              </a>
+
+              <a href="#personalizadas" class="bento-card">
+                <div class="squircle-icon squircle-icon--purple" aria-hidden="true">ƒx</div>
+                <div class="bento-card__body">
+                  <div class="bento-card__title-row">
+                    <h3>4. Personalizadas y Condicionales</h3>
+                    <span class="speaker-pill speaker-pill--purple">Justin</span>
+                  </div>
+                  <p>Reutilización de lógica y control de nulos.</p>
+                  <span class="bento-card__meta">UDF, CASE WHEN, IIF, ISNULL, COALESCE →</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 03: CONCEPTO — FUNCIONES DE TEXTO Y NUMÉRICAS
+         ===================================================== -->
+    <section class="slide" id="bloque-texto-num" data-title="01 · Concepto Escalares">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot"></span><span>01 · Funciones Escalares · Joao</span></div>
+            <span class="win-badge">03 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <header class="section-header section-header--wide">
+              <div class="eyebrow-row">
+                <span class="eyebrow">01 · TEXTO Y NUMÉRICAS</span>
+                <span class="speaker-pill speaker-pill--blue">Expositor: Joao</span>
+              </div>
+              <h2 class="section-title">¿Qué son las funciones en SQL Server?</h2>
+              <p class="section-lead section-lead--wide">
+                En SQL Server, una función es una instrucción que recibe un valor (o varios), hace un cálculo y devuelve un resultado. Se usan dentro de <code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code> o cualquier otra parte de una consulta, y permiten transformar los datos sin cambiarlos en la tabla original.
+              </p>
+            </header>
+
+            <div class="blocks-grid concept-grid">
+              <a href="#texto" class="bento-card">
+                <div class="squircle-icon squircle-icon--blue" aria-hidden="true">Aa</div>
+                <div class="bento-card__body">
+                  <h3>Funciones de texto (cadenas)</h3>
+                  <p>
+                    Trabajan con datos de tipo <code>CHAR</code>, <code>VARCHAR</code> o <code>NVARCHAR</code>. Sirven para medir, buscar, extraer, reemplazar o dar formato a un texto. Por ejemplo, limpiar nombres mal escritos o separar un correo en usuario y dominio.
+                  </p>
+                  <span class="bento-card__meta">Ver funciones de texto →</span>
+                </div>
+              </a>
+
+              <a href="#numericas" class="bento-card">
+                <div class="squircle-icon squircle-icon--pink" aria-hidden="true">∑</div>
+                <div class="bento-card__body">
+                  <h3>Funciones numéricas</h3>
+                  <p>
+                    Trabajan con números enteros, decimales o de punto flotante. Sirven para redondear, calcular potencias o raíces, obtener valores absolutos o aplicar operaciones matemáticas, como calcular impuestos o descuentos.
+                  </p>
+                  <span class="bento-card__meta">Ver funciones numéricas →</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="clauses-grid concept-notes">
+              <article class="clause-card">
+                <h3>Funciones escalares vs. agregación</h3>
+                <p>
+                  Ambos grupos son <strong>funciones escalares</strong>, porque devuelven un solo valor por cada fila que procesan. Esto las diferencia de las funciones de agregación (como <code>SUM</code> o <code>AVG</code>), que resumen varias filas en un solo resultado.
+                </p>
+              </article>
+
+              <article class="clause-card clause-card--highlight">
+                <h3>Idea clave: las funciones pueden anidarse</h3>
+                <p>
+                  El resultado de una función puede ser el argumento de otra. SQL Server evalúa primero la función más interna y luego avanza hacia afuera (ej. <code>UPPER(TRIM(nombre))</code>).
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 04: FUNCIONES DE TEXTO (Diapositiva 3)
+         ===================================================== -->
+    <section class="slide" id="texto" data-title="01 · Texto">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot"></span><span>01 · Funciones de Texto · Joao</span></div>
+            <span class="win-badge">04 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <div class="section-top">
+              <header class="section-header">
+                <div class="eyebrow-row">
+                  <span class="eyebrow">01 · FUNCIONES DE TEXTO</span>
+                  <span class="speaker-pill speaker-pill--blue">Expositor: Joao</span>
+                </div>
+                <h2 class="section-title">Transformación y limpieza de cadenas</h2>
+              </header>
+              <div class="topic-visual">
+                <img src="assets/sql-text-math.svg" alt="Transformación de cadenas y cálculos numéricos" class="topic-img" />
+              </div>
+            </div>
+
+            <div class="cards-4">
+              <article class="ios-card">
+                <h3 class="ios-card__name">UPPER / LOWER</h3>
+                <p class="ios-card__desc">Convierte texto a mayúsculas o minúsculas.</p>
+                <code class="fn-card__snippet">UPPER('sql server') → 'SQL SERVER'</code>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name">SUBSTRING / LEFT</h3>
+                <p class="ios-card__desc">Extrae segmentos específicos de una cadena.</p>
+                <code class="fn-card__snippet">LEFT('T-SQL 2022', 5) → 'T-SQL'</code>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name">TRIM / REPLACE</h3>
+                <p class="ios-card__desc">Elimina espacios sobrantes y sustituye caracteres.</p>
+                <code class="fn-card__snippet">TRIM('  datos  ') → 'datos'</code>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name">CONCAT / LEN</h3>
+                <p class="ios-card__desc">Une valores textuales y mide longitud.</p>
+                <code class="fn-card__snippet">LEN('SQL Server') → 10</code>
+              </article>
+            </div>
+
+            <div class="ios-panel">
+              <div class="ios-panel__head">
+                <div>
+                  <span class="ios-tag">Widget Interactivo</span>
+                  <h3 class="ios-panel__title">Prueba las funciones de texto</h3>
+                </div>
+                <button type="button" class="apple-btn apple-btn--mini" id="resetTextLab">Restaurar</button>
+              </div>
+              <div class="lab-controls lab-controls--3">
+                <label class="apple-field">
+                  <span>Cadena (<code>@texto</code>)</span>
+                  <input type="text" id="textInput" value="  Base de Datos SQL Server  " />
+                </label>
+                <label class="apple-field">
+                  <span>Reemplazar <code>'SQL'</code> por</span>
+                  <input type="text" id="textReplaceWith" value="T-SQL" />
+                </label>
+                <label class="apple-field">
+                  <span>Sufijo para <code>CONCAT</code></span>
+                  <input type="text" id="textConcatSuffix" value=" · 2026" />
+                </label>
+              </div>
+              <div class="lab-results" id="textLabResults"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 04: FUNCIONES NUMÉRICAS (Diapositiva 4)
+         ===================================================== -->
+    <section class="slide" id="numericas" data-title="01 · Numéricas">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot"></span><span>01 · Funciones Numéricas · Joao</span></div>
+            <span class="win-badge">05 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <div class="section-top">
+              <header class="section-header">
+                <div class="eyebrow-row">
+                  <span class="eyebrow">01 · FUNCIONES NUMÉRICAS</span>
+                  <span class="speaker-pill speaker-pill--blue">Expositor: Joao</span>
+                </div>
+                <h2 class="section-title">Operaciones matemáticas y redondeo</h2>
+              </header>
+              <div class="topic-visual">
+                <img src="assets/sql-math-waves.svg" alt="Ondas y funciones matemáticas en SQL Server" class="topic-img" />
+              </div>
+            </div>
+
+            <div class="apple-table-card">
+              <div class="table-scroll">
+                <table class="sql-table">
+                  <thead>
+                    <tr>
+                      <th>Función</th>
+                      <th>Propósito</th>
+                      <th>Ejemplo T-SQL</th>
+                      <th>Resultado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code class="fn-blue">ROUND()</code></td>
+                      <td>Redondea a decimales indicados</td>
+                      <td><code class="code-inline">ROUND(14.567, 2)</code></td>
+                      <td><code class="res-rose">14.570</code></td>
+                    </tr>
+                    <tr>
+                      <td><code class="fn-blue">CEILING() / FLOOR()</code></td>
+                      <td>Entero superior o inferior</td>
+                      <td><code class="code-inline">CEILING(4.1)</code></td>
+                      <td><code class="res-rose">5</code></td>
+                    </tr>
+                    <tr>
+                      <td><code class="fn-blue">ABS()</code></td>
+                      <td>Valor absoluto sin signo</td>
+                      <td><code class="code-inline">ABS(-85)</code></td>
+                      <td><code class="res-rose">85</code></td>
+                    </tr>
+                    <tr>
+                      <td><code class="fn-blue">POWER() / SQRT()</code></td>
+                      <td>Potencia y raíz cuadrada</td>
+                      <td><code class="code-inline">POWER(3, 2)</code></td>
+                      <td><code class="res-rose">9</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ios-panel">
+              <div class="ios-panel__head">
+                <div>
+                  <span class="ios-tag">Calculadora T-SQL</span>
+                  <h3 class="ios-panel__title">Calcula resultados numéricos en vivo</h3>
+                </div>
+              </div>
+              <div class="lab-controls lab-controls--3">
+                <label class="apple-field">
+                  <span>Número (<code>@num</code>)</span>
+                  <input type="number" step="0.001" id="numInput" value="14.567" />
+                </label>
+                <label class="apple-field">
+                  <span>Decimales (<code>ROUND</code>)</span>
+                  <input type="number" min="0" max="6" id="numDecimals" value="2" />
+                </label>
+                <label class="apple-field">
+                  <span>Exponente (<code>POWER</code>)</span>
+                  <input type="number" min="-5" max="10" id="numPower" value="2" />
+                </label>
+              </div>
+              <div class="lab-results" id="numLabResults"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 06: FUNCIONES DE AGREGACIÓN — CONCEPTO Y CATÁLOGO (Steven)
+         ===================================================== -->
+    <section class="slide" id="agregacion" data-title="02 · Agregación">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot di-dot--pink"></span><span>02 · Funciones de Agregación · Steven</span></div>
+            <span class="win-badge">06 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <div class="section-top">
+              <header class="section-header section-header--wide">
+                <div class="eyebrow-row">
+                  <span class="eyebrow eyebrow--rose">02 · FUNCIONES DE AGREGACIÓN (T-SQL)</span>
+                  <span class="speaker-pill speaker-pill--pink">Expositor: Steven</span>
+                </div>
+                <h2 class="section-title">Funciones de Agregación en SQL Server</h2>
+                <p class="section-lead section-lead--wide">
+                  <strong>1. Concepto General:</strong> Funciones deterministas que operan sobre una colección de filas y devuelven un único valor resumido. <strong>Ignoran los valores <code>NULL</code></strong> (excepto <code>COUNT(*)</code>) y generan métricas y análisis junto a <code>GROUP BY</code>.
+                </p>
+              </header>
+              <div class="topic-visual">
+                <img src="assets/sql-aggregation.svg" alt="Convergencia de filas en funciones de agregación" class="topic-img" />
+              </div>
+            </div>
+
+            <div class="blocks-grid">
+              <article class="ios-card">
+                <h3 class="ios-card__name">2. Conteo estándar (<code>COUNT</code> / <code>COUNT_BIG</code>)</h3>
+                <ul class="agg-list">
+                  <li><code>COUNT(*)</code>: Total de filas del grupo (incluye <code>NULL</code> y duplicados).</li>
+                  <li><code>COUNT(expr)</code>: Filas no nulas; admite <code>COUNT(DISTINCT expr)</code>.</li>
+                  <li><code>COUNT_BIG(*) / (expr)</code>: Devuelve <code>bigint</code> (&gt;2 mil millones de registros).</li>
+                </ul>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name">2. Básicas numéricas y extremos</h3>
+                <ul class="agg-list">
+                  <li><code>SUM(expr)</code> y <code>AVG(expr)</code>: Suma total y promedio aritmético (solo tipos numéricos: <code>int</code>, <code>decimal</code>, <code>float</code>, <code>money</code>).</li>
+                  <li><code>MIN(expr)</code> / <code>MAX(expr)</code>: Valores mínimo y máximo en números, fechas y texto (<code>bit</code> no permitido en <code>MIN</code>).</li>
+                </ul>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name ios-card__name--rose">3. Agregación de texto y aproximación</h3>
+                <ul class="agg-list">
+                  <li><code>STRING_AGG(expr, sep)</code>: Concatena cadenas con separador y ordena con <code>WITHIN GROUP (ORDER BY ...)</code>.</li>
+                  <li><code>APPROX_COUNT_DISTINCT(expr)</code>: Conteo aproximado de únicos para Big Data (prioriza velocidad y baja memoria).</li>
+                </ul>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name ios-card__name--rose">4. Estadísticas y verificación</h3>
+                <ul class="agg-list">
+                  <li><code>STDEV / STDEVP</code> y <code>VAR / VARP</code>: Desviación estándar y varianza (muestra y población).</li>
+                  <li><code>CHECKSUM_AGG(expr)</code>: Suma de comprobación para detectar cambios.</li>
+                  <li><code>GROUPING()</code> (1 ó 0) y <code>GROUPING_ID()</code> (mapa de bits con <code>ROLLUP</code>/<code>CUBE</code>).</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 07: AGREGACIÓN — ORDEN, EXTENSIONES Y REGLAS (Steven)
+         ===================================================== -->
+    <section class="slide" id="agregacion-avanzada" data-title="02 · Orden y Reglas">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot di-dot--pink"></span><span>02 · Orden, Extensiones y Reglas · Steven</span></div>
+            <span class="win-badge">07 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <header class="section-header">
+              <div class="eyebrow-row">
+                <span class="eyebrow eyebrow--rose">02 · AGREGACIÓN AVANZADA</span>
+                <span class="speaker-pill speaker-pill--pink">Expositor: Steven</span>
+              </div>
+              <h2 class="section-title">Orden de ejecución, extensiones y reglas</h2>
+            </header>
+
+            <!-- 5. Cláusulas Asociadas y Orden de Ejecución -->
+            <div class="exec-pipeline" aria-label="Orden de ejecución en SQL Server">
+              <div class="exec-step"><strong>1. FROM</strong><span>Tablas origen</span></div>
+              <div class="exec-step"><strong>2. WHERE</strong><span>Filtra filas (sin agregación)</span></div>
+              <div class="exec-step"><strong>3. GROUP BY</strong><span>Agrupa subconjuntos</span></div>
+              <div class="exec-step"><strong>4. HAVING</strong><span>Filtra grupos ya agregados</span></div>
+              <div class="exec-step"><strong>5. SELECT</strong><span>Evalúa expresiones</span></div>
+              <div class="exec-step"><strong>6. ORDER BY</strong><span>Ordena resultado final</span></div>
+            </div>
+
+            <div class="clauses-grid agg-rules-grid">
+              <article class="clause-card">
+                <h3>6. Extensiones de Agrupación</h3>
+                <ul class="agg-list">
+                  <li><code>GROUP BY ROLLUP (c1, c2)</code>: Subtotales jerárquicos (der. a izq.) y total general.</li>
+                  <li><code>GROUP BY CUBE (c1, c2)</code>: Subtotales de todas las combinaciones posibles.</li>
+                  <li><code>GROUPING SETS ((c1), (c2), ())</code>: Múltiples agrupaciones sin <code>UNION ALL</code>.</li>
+                </ul>
+              </article>
+
+              <article class="clause-card">
+                <h3>7. Reglas Técnicas y Restricciones</h3>
+                <ul class="agg-list">
+                  <li><strong><code>SELECT</code> y <code>GROUP BY</code>:</strong> Toda columna no agregada debe estar en <code>GROUP BY</code>.</li>
+                  <li><strong>Anidamiento:</strong> No permite <code>MAX(SUM(x))</code> directo; usar subconsulta, CTE o <code>OVER</code>.</li>
+                  <li><strong>Desbordamiento:</strong> Usar <code>CAST</code>/<code>CONVERT</code> a <code>bigint</code> o <code>decimal</code> en <code>SUM</code>.</li>
+                  <li><strong>Ventana <code>OVER</code>:</strong> <code>OVER (PARTITION BY ... ORDER BY ...)</code> agrega sin colapsar filas.</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="agg-visual-panel">
+              <img src="assets/sql-pipeline-flow.svg" alt="Flujo animado del orden de ejecución y extensiones T-SQL" class="agg-pipeline-img" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 06: PORTADA BLOQUE 03 (Diapositiva 6)
+         ===================================================== -->
+    <section class="slide slide--chapter" id="bloque-fecha" data-title="03 · Fecha y Hora">
+      <div class="container">
+        <div class="mac-window mac-window--centered reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot di-dot--green"></span><span>Bloque 03 · Fecha y Hora · Chupillon</span></div>
+            <span class="win-badge">08 / 14</span>
+          </div>
+
+          <div class="mac-window__body chapter__inner">
+            <div class="chapter__art">
+              <img src="assets/sql-datetime.svg" alt="Reloj orbital de fecha y hora en SQL Server" class="topic-img topic-img--chapter" />
+            </div>
+            <div class="eyebrow-row eyebrow-row--center">
+              <span class="eyebrow">BLOQUE 03</span>
+              <span class="speaker-pill speaker-pill--green">Expositor: Chupillon</span>
+            </div>
+            <h2 class="chapter-title">Funciones de fecha y hora en SQL Server</h2>
+            <p class="chapter-subtitle">
+              Tipos temporales, consulta del sistema, extracción y cálculo de períodos
+            </p>
+            <div class="hero__divider" aria-hidden="true"></div>
+            <div class="chapter-pills">
+              <a href="#fecha-sistema" class="apple-pill">Sistema y Tipos</a>
+              <a href="#fecha-periodos" class="apple-pill">Extracción y Períodos</a>
+              <a href="#caso-practico" class="apple-pill">Caso Práctico T-SQL</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 07: FECHA Y HORA - SISTEMA (Diapositiva 7)
+         ===================================================== -->
+    <section class="slide" id="fecha-sistema" data-title="03 · Almacenamiento y Sistema">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot di-dot--green"></span><span>03 · Sistema y Tipos · Chupillon</span></div>
+            <span class="win-badge">09 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <header class="section-header">
+              <div class="eyebrow-row">
+                <span class="eyebrow">03 · FECHA Y HORA</span>
+                <span class="speaker-pill speaker-pill--green">Expositor: Chupillon</span>
+              </div>
+              <h2 class="section-title">Almacenamiento y consulta del sistema</h2>
+            </header>
+
+            <div class="two-col-panel">
+              <div class="info-column">
+                <h3 class="info-column__title">Tipos de datos temporales</h3>
+                <ul class="def-list">
+                  <li><code class="fn-blue">date</code>: <span>Almacena únicamente la fecha.</span></li>
+                  <li><code class="fn-blue">time</code>: <span>Almacena únicamente la hora.</span></li>
+                  <li><code class="fn-blue">datetime2</code>: <span>Fecha y hora con alta precisión.</span></li>
+                  <li><code class="fn-blue">datetimeoffset</code>: <span>Incluye el desfase horario.</span></li>
+                </ul>
+              </div>
+
+              <div class="info-column info-column--bordered">
+                <h3 class="info-column__title">Fecha y hora actual</h3>
+                <ul class="def-list">
+                  <li><code class="fn-rose">GETDATE()</code>: <span>Fecha y hora del sistema.</span></li>
+                  <li><code class="fn-rose">SYSDATETIME()</code>: <span>Hora local con mayor precisión.</span></li>
+                  <li><code class="fn-rose">SYSUTCDATETIME()</code>: <span>Devuelve la hora universal UTC.</span></li>
+                  <li><code class="fn-rose">AT TIME ZONE</code>: <span>Convierte entre zonas horarias.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="live-clock-strip" aria-live="polite">
+              <div class="clock-chip">
+                <span class="clock-chip__fn">GETDATE()</span>
+                <code class="clock-chip__val" id="clockGetdate">--</code>
+              </div>
+              <div class="clock-chip">
+                <span class="clock-chip__fn">SYSDATETIME()</span>
+                <code class="clock-chip__val" id="clockSysdatetime">--</code>
+              </div>
+              <div class="clock-chip">
+                <span class="clock-chip__fn">SYSUTCDATETIME()</span>
+                <code class="clock-chip__val" id="clockUtc">--</code>
+              </div>
+              <div class="clock-chip">
+                <span class="clock-chip__fn">AT TIME ZONE 'SA Pacific'</span>
+                <code class="clock-chip__val" id="clockTz">--</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 08: FECHA Y HORA - PERÍODOS (Diapositiva 8)
+         ===================================================== -->
+    <section class="slide" id="fecha-periodos" data-title="03 · Extracción y Períodos">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot"></span><span>03 · Extracción de Períodos · Chupillon</span></div>
+            <span class="win-badge">10 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <header class="section-header">
+              <div class="eyebrow-row">
+                <span class="eyebrow">03 · FECHA Y HORA</span>
+                <span class="speaker-pill speaker-pill--green">Expositor: Chupillon</span>
+              </div>
+              <h2 class="section-title">Extracción y modificación de períodos</h2>
+            </header>
+
+            <div class="cards-4">
+              <article class="ios-card">
+                <h3 class="ios-card__name">YEAR / MONTH / DAY</h3>
+                <p class="ios-card__desc">Extraen año, mes y día numéricos.</p>
+                <code class="fn-card__snippet">MONTH('2026-12-08') → 12</code>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name">DATEPART / DATENAME</h3>
+                <p class="ios-card__desc">Obtienen trimestre, hora o nombre de mes.</p>
+                <code class="fn-card__snippet">DATEPART(quarter, fecha) → 4</code>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name ios-card__name--rose">DATEADD / DATEDIFF</h3>
+                <p class="ios-card__desc">Suman intervalos y miden límites cruzados.</p>
+                <code class="fn-card__snippet">DATEADD(day, 7, @fecha)</code>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name ios-card__name--rose">EOMONTH / DATETRUNC</h3>
+                <p class="ios-card__desc">Fin de mes e inicio de período.</p>
+                <code class="fn-card__snippet">EOMONTH('2026-12-08') → 2026-12-31</code>
+              </article>
+            </div>
+
+            <aside class="callout-note" role="note">
+              <strong>Nota:</strong> <code>DATETRUNC()</code> está disponible desde SQL Server 2022 y mantiene tipos temporales para reportes.
+            </aside>
+
+            <div class="ios-panel">
+              <div class="ios-panel__head">
+                <div>
+                  <span class="ios-tag">Widget Temporal</span>
+                  <h3 class="ios-panel__title">Calcula límites y extracciones en vivo</h3>
+                </div>
+              </div>
+              <div class="lab-controls lab-controls--2">
+                <label class="apple-field">
+                  <span>Fecha base (<code>@fecha</code>)</span>
+                  <input type="date" id="dateInput" value="2026-12-08" />
+                </label>
+                <label class="apple-field">
+                  <span>Días a sumar (<code>DATEADD</code>)</span>
+                  <input type="number" id="dateAddDays" value="15" />
+                </label>
+              </div>
+              <div class="lab-results" id="dateLabResults"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 09: CASO PRÁCTICO T-SQL (Diapositiva 9)
+         ===================================================== -->
+    <section class="slide" id="caso-practico" data-title="03 · Caso Práctico">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot"></span><span>resumen_mensual_ventas.sql · Chupillon</span></div>
+            <span class="win-badge">11 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <header class="section-header">
+              <div class="eyebrow-row">
+                <span class="eyebrow">03 · CASO PRÁCTICO T-SQL</span>
+                <span class="speaker-pill speaker-pill--green">Expositor: Chupillon</span>
+              </div>
+              <h2 class="section-title">Resumen mensual de ventas</h2>
+            </header>
+
+            <div class="case-grid">
+              <div class="code-panel">
+                <div class="code-panel__bar">
+                  <span>resumen_mensual_ventas.sql</span>
+                  <button type="button" class="copy-btn" data-copy-target="caseSqlCode">Copiar SQL</button>
+                </div>
+                <pre><code id="caseSqlCode"><span class="tok-kw">DECLARE</span> <span class="tok-var">@desde</span> <span class="tok-type">date</span> = <span class="tok-fn">DATEFROMPARTS</span>(<span class="tok-num">2026</span>, <span class="tok-num">12</span>, <span class="tok-num">1</span>);
+<span class="tok-kw">DECLARE</span> <span class="tok-var">@hasta</span> <span class="tok-type">date</span> = <span class="tok-fn">EOMONTH</span>(<span class="tok-var">@desde</span>);
+
+<span class="tok-kw">SELECT</span> <span class="tok-fn">DATETRUNC</span>(<span class="tok-id">month</span>, fecha_venta) <span class="tok-kw">AS</span> mes,
+       <span class="tok-fn">COUNT</span>(*) <span class="tok-kw">AS</span> cantidad_ventas,
+       <span class="tok-fn">SUM</span>(total) <span class="tok-kw">AS</span> total_vendido
+<span class="tok-kw">FROM</span> <span class="tok-id">dbo.Ventas</span>
+<span class="tok-kw">WHERE</span> fecha_venta &gt;= <span class="tok-var">@desde</span>
+  <span class="tok-kw">AND</span> fecha_venta &lt; <span class="tok-fn">DATEADD</span>(<span class="tok-id">day</span>, <span class="tok-num">1</span>, <span class="tok-var">@hasta</span>)
+<span class="tok-kw">GROUP BY</span> <span class="tok-fn">DATETRUNC</span>(<span class="tok-id">month</span>, fecha_venta);</code></pre>
+              </div>
+
+              <div class="case-notes">
+                <article class="case-note">
+                  <h3 class="case-note__title case-note__title--blue">Rango completo del mes</h3>
+                  <p>Incluye todas las horas del último día mediante <code>DATEADD</code>.</p>
+                </article>
+                <article class="case-note">
+                  <h3 class="case-note__title case-note__title--rose">Agrupación limpia</h3>
+                  <p><code>DATETRUNC</code> normaliza cada fecha al primer día del mes.</p>
+                </article>
+                <article class="case-note">
+                  <h3 class="case-note__title">Buenas prácticas</h3>
+                  <p>Conservar tipos temporales y formatear solo al mostrar.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 10: FUNCIONES PERSONALIZADAS UDF (Diapositiva 10)
+         ===================================================== -->
+    <section class="slide" id="personalizadas" data-title="04 · Personalizadas (UDF)">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot di-dot--pink"></span><span>fn_CalcularIGV.sql · Justin</span></div>
+            <span class="win-badge">12 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <div class="section-top">
+              <header class="section-header">
+                <div class="eyebrow-row">
+                  <span class="eyebrow eyebrow--rose">04 · FUNCIONES PERSONALIZADAS (UDF)</span>
+                  <span class="speaker-pill speaker-pill--purple">Expositor: Justin</span>
+                </div>
+                <h2 class="section-title">Lógica creada por el programador</h2>
+              </header>
+              <div class="topic-visual">
+                <img src="assets/sql-udf-gears.svg" alt="Engranajes animados de funciones personalizadas UDF" class="topic-img" />
+              </div>
+            </div>
+
+            <div class="udf-grid">
+              <div class="udf-points">
+                <article class="udf-point">
+                  <p><strong class="text-blue">Tareas específicas:</strong> Encapsulan reglas de negocio complejas.</p>
+                </article>
+                <article class="udf-point">
+                  <p><strong class="text-blue">Reutilización:</strong> Invocables en múltiples consultas <code>SELECT</code>.</p>
+                </article>
+                <article class="udf-point">
+                  <p><strong class="text-blue">Mantenimiento:</strong> Evitan repetir instrucciones en el código.</p>
+                </article>
+
+                <div class="udf-tester">
+                  <label class="apple-field">
+                    <span>Probar <code>dbo.fn_CalcularIGV(@monto)</code></span>
+                    <div class="udf-tester__row">
+                      <input type="number" id="udfMonto" value="100.00" step="0.50" min="0" />
+                      <div class="udf-tester__output">
+                        <span>IGV (18%):</span>
+                        <strong id="udfResultado">18.00</strong>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="code-panel">
+                <div class="code-panel__bar">
+                  <span>fn_CalcularIGV.sql</span>
+                  <button type="button" class="copy-btn" data-copy-target="udfSqlCode">Copiar SQL</button>
+                </div>
+                <pre><code id="udfSqlCode"><span class="tok-kw">CREATE FUNCTION</span> <span class="tok-id">dbo</span>.<span class="tok-fn">fn_CalcularIGV</span> (<span class="tok-var">@monto</span> <span class="tok-type">DECIMAL</span>(<span class="tok-num">10</span>,<span class="tok-num">2</span>))
+<span class="tok-kw">RETURNS</span> <span class="tok-type">DECIMAL</span>(<span class="tok-num">10</span>,<span class="tok-num">2</span>)
+<span class="tok-kw">AS</span>
+<span class="tok-kw">BEGIN</span>
+    <span class="tok-kw">RETURN</span> <span class="tok-var">@monto</span> * <span class="tok-num">0.18</span>;
+<span class="tok-kw">END</span>;
+
+<span class="tok-cmt">-- Uso en consulta</span>
+<span class="tok-kw">SELECT</span> <span class="tok-id">dbo</span>.<span class="tok-fn">fn_CalcularIGV</span>(<span class="tok-num">100.00</span>) <span class="tok-kw">AS</span> igv;</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 11: FUNCIONES CONDICIONALES (Diapositiva 11)
+         ===================================================== -->
+    <section class="slide" id="condicionales" data-title="04 · Condicionales">
+      <div class="container">
+        <div class="mac-window reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot di-dot--pink"></span><span>04 · Condicionales y NULL · Justin</span></div>
+            <span class="win-badge">13 / 14</span>
+          </div>
+
+          <div class="mac-window__body">
+            <div class="section-top">
+              <header class="section-header">
+                <div class="eyebrow-row">
+                  <span class="eyebrow eyebrow--rose">04 · FUNCIONES CONDICIONALES</span>
+                  <span class="speaker-pill speaker-pill--purple">Expositor: Justin</span>
+                </div>
+                <h2 class="section-title">Evaluación de condiciones y valores NULL</h2>
+              </header>
+              <div class="topic-visual">
+                <img src="assets/sql-logic.svg" alt="Ramificación condicional y control de nulos en T-SQL" class="topic-img" />
+              </div>
+            </div>
+
+            <div class="cards-4">
+              <article class="ios-card">
+                <h3 class="ios-card__name">CASE WHEN</h3>
+                <p class="ios-card__desc">Evalúa múltiples condiciones secuenciales.</p>
+                <code class="fn-card__snippet">CASE WHEN x &gt; 0 THEN 'Pos' ELSE 'No' END</code>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name">IIF()</h3>
+                <p class="ios-card__desc">Devuelve un resultado verdadero o falso.</p>
+                <code class="fn-card__snippet">IIF(stock &gt; 0, 'Disponible', 'Agotado')</code>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name ios-card__name--rose">ISNULL()</h3>
+                <p class="ios-card__desc">Reemplaza valores nulos por uno definido.</p>
+                <code class="fn-card__snippet">ISNULL(descuento, 0)</code>
+              </article>
+
+              <article class="ios-card">
+                <h3 class="ios-card__name ios-card__name--rose">COALESCE()</h3>
+                <p class="ios-card__desc">Devuelve el primer valor distinto de NULL.</p>
+                <code class="fn-card__snippet">COALESCE(tel1, tel2, 'Sin teléfono')</code>
+              </article>
+            </div>
+
+            <div class="ios-panel">
+              <div class="ios-panel__head">
+                <div>
+                  <span class="ios-tag ios-tag--pink">Simulador Condicional</span>
+                  <h3 class="ios-panel__title">Comprueba evaluación condicional y <code>NULL</code></h3>
+                </div>
+              </div>
+              <div class="lab-controls lab-controls--3">
+                <label class="apple-field">
+                  <span>Stock (<code>@stock</code>)</span>
+                  <input type="number" id="condStock" value="12" min="0" />
+                </label>
+                <label class="apple-field">
+                  <span>Teléfono 1 (<code>@tel1</code>, vacío = NULL)</span>
+                  <input type="text" id="condTel1" placeholder="NULL" value="" />
+                </label>
+                <label class="apple-field">
+                  <span>Teléfono 2 (<code>@tel2</code>, vacío = NULL)</span>
+                  <input type="text" id="condTel2" placeholder="NULL" value="999-456-123" />
+                </label>
+              </div>
+              <div class="lab-results" id="condLabResults"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECCIÓN 12: RESUMEN FINAL Y VIDEO (Diapositiva 14)
+         ===================================================== -->
+    <section class="slide slide--summary" id="resumen" data-title="Resumen">
+      <div class="container">
+        <div class="mac-window mac-window--centered reveal">
+          <div class="mac-window__bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl--red"></span><span class="tl tl--yellow"></span><span class="tl tl--green"></span>
+            </div>
+            <div class="dynamic-island"><span class="di-dot di-dot--green"></span><span>SQL Server · Cierre</span></div>
+            <span class="win-badge">14 / 14</span>
+          </div>
+
+          <div class="mac-window__body summary__inner">
+            <span class="eyebrow eyebrow--rose">SQL SERVER · RESUMEN</span>
+            <h2 class="summary__title">Consultas más limpias,<br />precisas y reutilizables</h2>
+            <p class="summary__subtitle">¿Alguna pregunta sobre las funciones en T-SQL?</p>
+
+            <!-- Video final -->
+            <div class="video-showcase">
+              <video class="summary-video" src="tiktok_video_no_watermark_hd.mp4" controls playsinline preload="metadata"></video>
+            </div>
+
+            <div class="summary__chips" aria-label="Índice rápido de secciones">
+              <a href="#texto" class="apple-pill">Texto</a>
+              <a href="#numericas" class="apple-pill">Numéricas</a>
+              <a href="#agregacion" class="apple-pill">Agregación</a>
+              <a href="#fecha-sistema" class="apple-pill">Fecha y Hora</a>
+              <a href="#caso-practico" class="apple-pill">Caso Práctico</a>
+              <a href="#personalizadas" class="apple-pill">UDF</a>
+              <a href="#condicionales" class="apple-pill">Condicionales</a>
+            </div>
+
+            <a href="#inicio" class="apple-btn apple-btn--glass">
+              Volver al inicio
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
